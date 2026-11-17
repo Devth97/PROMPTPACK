@@ -25,6 +25,9 @@ body:has(.sticky-cta.is-visible) .pp-chat{bottom:96px}
 .pp-chat button[disabled]{opacity:.6;cursor:wait}
 .pp-chat-status{margin:0;font-size:13px;min-height:1em}
 .pp-chat-note{margin:0;font-size:11px;color:var(--muted,#2b2b33)}
+.pp-footer{padding-bottom:84px}
+@media(max-width:1440px){.pp-chat-toggle{width:52px;height:52px;padding:0;justify-content:center}.pp-chat-toggle .pp-chat-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.pp-chat-toggle svg{width:24px;height:24px}}
+@media(max-width:700px){.pp-chat{right:12px;bottom:12px}body:has(.sticky-cta.is-visible) .pp-chat:not(.is-open){display:none}}
 @media print{.pp-chat{display:none}}`;
   const style = document.createElement('style');
   style.textContent = css;
@@ -45,7 +48,7 @@ body:has(.sticky-cta.is-visible) .pp-chat{bottom:96px}
     <p class="pp-chat-note">We only use your email to reply. Or write to <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
   </form>
 </div>
-<button type="button" class="pp-chat-toggle" aria-expanded="false" aria-controls="pp-chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask us</button>`;
+<button type="button" class="pp-chat-toggle" aria-expanded="false" aria-controls="pp-chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="pp-chat-label">Ask us</span></button>`;
   document.body.appendChild(root);
 
   const panel = root.querySelector('.pp-chat-panel');
@@ -56,6 +59,7 @@ body:has(.sticky-cta.is-visible) .pp-chat{bottom:96px}
   const setOpen = open => {
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
+    root.classList.toggle('is-open', open);
     if (open) form.email.focus(); else toggle.focus();
   };
   toggle.addEventListener('click', () => setOpen(panel.hidden));
