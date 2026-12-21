@@ -12,7 +12,7 @@ test('homepage hero shows one kit folder per interest and links to category disc
  const products=catalog.products();
  for(const href of folders)assert(products.some(p=>p.href===href),'folder links to a real product: '+href);
  assert(!/checkout\//.test(rendered),'hero links to product pages, not straight to checkout');
- assert(rendered.includes('data-hero-folders'));assert(rendered.includes('class="hf-motion"'));
+ assert(rendered.includes('data-hero-folders'));assert(!rendered.includes('hf-motion'));
  assert(rendered.includes('<b>'+products.length+'</b><span>kits to browse'));
  assert(home.includes('/assets/home-universal.js?v='));assert(home.includes('/assets/home-folders.css?v='));
  assert(!home.includes('/assets/home-zerocut.css'));assert(home.includes('/assets/home-universal.css?v='));assert(!home.includes('data-hero-stage'));

@@ -1,6 +1,6 @@
 'use strict';
-// Catalog card previews: a muted product clip plays over the cover while you hover or focus a card.
-// On touch screens the card nearest the middle of the screen plays. Nothing loads until first play.
+// Catalog card previews: a muted product clip autoplays over the cover while the card is on screen.
+// Nothing loads until a card first scrolls into view.
 (() => {
   const cards = [...document.querySelectorAll('.product-card')].filter(card => card.querySelector('video[data-preview]'));
   if (!cards.length) return;
@@ -13,25 +13,21 @@
     video.src = url;
   };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const hover = matchMedia('(hover: hover) and (pointer: fine)');
   const play = card => {
-    if (reduced.matches) return;
+    if (reduced.matches || card.hidden) return;
     const video = card.querySelector('video[data-preview]');
     if (!video.getAttribute('src')) withFallback(video, video.dataset.preview);
     video.play().then(() => card.classList.add('is-previewing')).catch(() => {});
   };
   const stop = card => { card.classList.remove('is-previewing'); card.querySelector('video[data-preview]').pause(); };
-  cards.forEach(card => {
-    card.addEventListener('pointerenter', () => { if (hover.matches) play(card); });
-    card.addEventListener('pointerleave', () => { if (hover.matches) stop(card); });
-    card.addEventListener('focusin', () => play(card));
-    card.addEventListener('focusout', e => { if (!card.contains(e.relatedTarget)) stop(card); });
-  });
-  if (!('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) { cards.forEach(play); return; }
+  // Autoplay every card while it is on screen; pause it once it scrolls away.
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (hover.matches || entry.target.hidden) return;
     if (entry.isIntersecting) play(entry.target); else stop(entry.target);
-  }), {rootMargin: '-35% 0px -35% 0px'});
+  }), {threshold: 0.35});
   cards.forEach(card => observer.observe(card));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) cards.forEach(stop); });
+  document.addEventListener('visibilitychange', () => cards.forEach(card => {
+    if (document.hidden) card.querySelector('video[data-preview]').pause();
+    else if (card.classList.contains('is-previewing')) play(card);
+  }));
 })();
