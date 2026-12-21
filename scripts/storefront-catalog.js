@@ -1,6 +1,8 @@
 'use strict';
 const guides = require('../catalog/products.json');
 const editions = require('../catalog/editions.json');
+const videoAgent = require('./video-agent-reel');
+const convert = require('./home-convert');
 const planning = require('../catalog/planning-products.json');
 const planningPrices = require('./planning-prices');
 const live = require('./live-products');
@@ -37,12 +39,14 @@ function render() {
 function upgrade(html) {
   html=html.replace(/<!-- unified-catalog:start -->[\s\S]*?<!-- unified-catalog:end -->/,'')
     .replace(/<!-- planning-shelf:start -->[\s\S]*?<!-- planning-shelf:end -->/,'')
+    .replace(/<!-- va-band:start -->[\s\S]*?<!-- va-band:end -->/,'')
+    .replace(/<!-- home-convert:start -->[\s\S]*?<!-- home-convert:end -->/,'')
     .replace(/<section id="catalog"[\s\S]*?(?=<section class="how-section")/,'')
     .replace(/<nav class="category-rail"[\s\S]*?<\/nav>/,'')
     .replace(/<section class="kit-chooser"[\s\S]*?<\/section>/,'')
     .replace(/<section class="shelf-strip"[\s\S]*?<\/section>/,'')
     .replace(/<dl class="hero-stats">[\s\S]*?<\/dl>/,'');
-  html=html.replace('<section class="profit-feature"',render()+'<section class="profit-feature"');
+  html=html.replace('<section class="profit-feature"',render()+convert.render(products())+'<!-- va-band:start -->'+videoAgent.band()+'<!-- va-band:end --><section class="profit-feature"');
   html=html.replace(/<h1>[\s\S]*?<\/h1>/,'<h1>Good ideas.<br><mark>Ready to use.</mark></h1>')
     .replace(/<p class="hero-copy">[\s\S]*?<\/p>/,'<p class="hero-copy">Practical digital kits for creative projects, clearer finances and everyday plans. Browse the actual files, find your fit, and pay once.</p>')
     .replace('AI kits for creators · instant download','Create. Plan. Make progress.')
@@ -51,6 +55,8 @@ function upgrade(html) {
     .replace(/Works with ChatGPT, Claude, Gemini and Cursor/g,'AI creator kits + practical planning tools')
     .replace(/Free samples before you buy/g,'Real previews before you buy')
     .replace(/(?:All five products have purchase routes\.|Explore all (?:eight|nine|\d+) kits in the catalog\.)[^<]*/g,`Explore all ${products().length} kits in the catalog. Each product page explains its files, requirements and purchase options.`);
+  if(!html.includes('/assets/waitlist.js'))html=html.replace('</head>','<script src="/assets/waitlist.js" defer></script></head>');
+  if(!html.includes('/assets/inview-video.js'))html=html.replace('</head>','<script src="/assets/inview-video.js" defer></script></head>');
   if(!html.includes('/assets/card-preview.js'))html=html.replace('</head>','<script src="/assets/card-preview.js" defer></script></head>');
   if(!html.includes('/assets/storefront-grid.css'))html=html.replace('</head>','<link rel="stylesheet" href="/assets/storefront-grid.css"></head>');
   html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,text)=>{
