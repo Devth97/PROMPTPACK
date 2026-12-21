@@ -9,3 +9,10 @@
 @media(max-width:340px){.catalog-grid .body{padding:9px}.catalog-grid h3{font-size:16px}.catalog-grid .price{font-size:19px}}
 /* Preserve the full wide ZeroCut cover inside the catalog thumbnail. */
 .catalog-grid [data-product="zerocut-checkout"] .product-cover.cover-image{background:#15251f}.catalog-grid [data-product="zerocut-checkout"] .product-cover.cover-image img{object-fit:contain}
+/* Catalog card previews (assets/card-preview.js): the clip fades in over the cover. */
+.catalog-grid .product-cover.cover-image{position:relative;overflow:hidden}
+.catalog-grid .card-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;pointer-events:none;background:#000}
+.catalog-grid .is-previewing .card-preview{opacity:1}
+.catalog-grid .card-preview-badge{position:absolute;left:10px;bottom:10px;padding:4px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:10px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;transition:opacity .3s ease}
+.catalog-grid .is-previewing .card-preview-badge{opacity:0}
+@media(prefers-reduced-motion:reduce){.catalog-grid .card-preview,.catalog-grid .card-preview-badge{display:none}}

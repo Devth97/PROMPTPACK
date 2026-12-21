@@ -58,6 +58,8 @@ if(selectedSlug){
 }else{
 const previousHome = fs.readFileSync(path.join(root,'index.html'),'utf8');
 require('./build-storefront')({page, write, products, faq, origin});
+const kitsUrl=require('./build-kits')({page, write, origin});
+const videoAgentUrl=require('./build-youtube-agent')({page, write, origin, esc});
 const homeChanged = fs.readFileSync(path.join(root,'index.html'),'utf8') !== previousHome;
 const sitemapFile = path.join(root, 'sitemap.xml');
 const previousSitemap = fs.readFileSync(sitemapFile,'utf8');
@@ -73,14 +75,14 @@ require('./build-checkout')({page,write,products,editions,origin,esc});
 require('./build-seo')({write, products, editions, sources, live, faq});
 require('./guides').build({page,write,products,editions,esc});
 const learningUrls=require('./search-guides').build({page,write,products,live,esc});
-let discoveryMap=fs.readFileSync(sitemapFile,'utf8').replace(/\s*<url>\s*<loc>https:\/\/promptpack\.tech\/learn\/[^<]*<\/loc>[\s\S]*?<\/url>/g,'');
+let discoveryMap=fs.readFileSync(sitemapFile,'utf8').replace(/\s*<url>\s*<loc>https:\/\/promptpack\.tech\/kits\/<\/loc>[\s\S]*?<\/url>/g,'').replace(/\s*<url>\s*<loc>https:\/\/promptpack\.tech\/youtube-video-agent\/<\/loc>[\s\S]*?<\/url>/g,'').replace(/\s*<url>\s*<loc>https:\/\/promptpack\.tech\/learn\/[^<]*<\/loc>[\s\S]*?<\/url>/g,'');
 const watch=require('./watch-pages');
 const watchUrls=watch.build({page,write,esc});
 // Watch pages carry video sitemap entries (https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps).
 const xml=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const videoTags=url=>watch.sitemapVideos().filter(v=>v.url===url).map(v=>`<video:video><video:thumbnail_loc>${xml(v.thumbnail)}</video:thumbnail_loc><video:title>${xml(v.title)}</video:title><video:description>${xml(v.description)}</video:description><video:content_loc>${xml(v.content)}</video:content_loc><video:duration>${v.duration}</video:duration><video:publication_date>${v.published}</video:publication_date></video:video>`).join('');
 if(!discoveryMap.includes('xmlns:video='))discoveryMap=discoveryMap.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">');
-discoveryMap=discoveryMap.replace('</urlset>',[...learningUrls,...watchUrls].map(url=>`  <url><loc>${origin}${url}</loc><lastmod>${require('./search-guides').reviewed}</lastmod>${videoTags(url)}</url>`).join('\n')+'\n</urlset>');
+discoveryMap=discoveryMap.replace('</urlset>',[kitsUrl,videoAgentUrl,...learningUrls,...watchUrls].map(url=>`  <url><loc>${origin}${url}</loc><lastmod>${require('./search-guides').reviewed}</lastmod>${videoTags(url)}</url>`).join('\n')+'\n</urlset>');
 write('sitemap.xml',discoveryMap);
 require('./build-discovery')({write});
 require('./build-blog-library').build();

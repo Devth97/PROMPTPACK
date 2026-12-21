@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.join(__dirname, '..');
-const DIRS = ['', 'products', 'checkout', 'learn', 'blog', 'contact', 'finance', 'privacy', 'terms', 'refund'];
+const DIRS = ['', 'products', 'checkout', 'kits', 'learn', 'blog', 'contact', 'finance', 'privacy', 'terms', 'refund'];
 const FONT = '/assets/fonts/figtree-v9-latin.woff2';
 
 function pages() {

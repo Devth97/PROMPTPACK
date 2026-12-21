@@ -1,0 +1,55 @@
+/* Homepage hero: kit folders (scripts/home-universal.js, motion in assets/home-universal.js). */
+.hf-hero{align-items:center;overflow-x:clip}
+.hf-intents{background:#fff;border:var(--bw) solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);padding:16px 18px 18px;margin:6px 0 26px;max-width:520px}
+.hf-intents p{margin:0 0 12px;font-size:13px;font-weight:800}
+.hf-intents div{display:flex;flex-wrap:wrap;gap:8px}
+.hf-intents a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--hf);color:var(--ink);font-size:14px;font-weight:800;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.hf-intents a span{font-weight:900;transition:transform .25s ease}
+.hf-intents a:hover,.hf-intents a:focus-visible{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.hf-intents a:hover span{transform:rotate(90deg)}
+
+.hf-art{display:grid;gap:18px;min-width:0}
+.hf-stage{position:relative;padding:44px 6% 8px}
+.hf-stack{position:relative;aspect-ratio:4/3.25;max-width:540px;margin:0 auto}
+.hf-folder{--x:0%;--y:0%;--r:0deg;--s:1;position:absolute;inset:auto 0 0 0;display:block;color:var(--ink);text-decoration:none;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));transform-origin:50% 100%;transition:transform .8s cubic-bezier(.22,1,.36,1),filter .4s ease;will-change:transform}
+.hf-folder[data-pos="0"]{z-index:5}
+.hf-folder[data-pos="1"]{--x:5%;--y:-7%;--r:3deg;--s:.95;z-index:4;filter:saturate(.9)}
+.hf-folder[data-pos="2"]{--x:-5%;--y:-12%;--r:-4deg;--s:.9;z-index:3;filter:saturate(.8)}
+.hf-folder[data-pos="3"]{--x:7%;--y:-16%;--r:5deg;--s:.86;z-index:2;filter:saturate(.7)}
+.hf-folder[data-pos="4"]{--x:-2%;--y:-20%;--r:-2deg;--s:.82;z-index:1;filter:saturate(.6)}
+.hf-tab{position:absolute;left:var(--t,0);bottom:100%;margin-bottom:-3px;display:inline-flex;align-items:center;gap:8px;padding:8px 16px 9px;background:var(--hf);border:var(--bw) solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.hf-tab b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ink);color:#fff;font-size:11px}
+.hf-body{display:block;background:var(--hf);border:var(--bw) solid var(--ink);border-radius:0 16px 16px 16px;box-shadow:7px 7px 0 var(--ink);padding:12px}
+.hf-window{display:block;aspect-ratio:3/2;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.hf-window img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.hf-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 2px}
+.hf-name{font-size:17px;font-weight:850;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hf-price{flex:none;display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:900}
+.hf-price i{font-style:normal;transition:transform .25s ease}
+.hf-folder[data-pos="0"]:hover,.hf-folder[data-pos="0"]:focus-visible{--y:-3%}
+.hf-folder:hover .hf-window img{transform:scale(1.05)}
+.hf-folder:hover .hf-price i{transform:translate(2px,-2px)}
+.hf-folder:focus-visible{outline:none}.hf-folder:focus-visible .hf-body{outline:3px solid var(--ink);outline-offset:4px}
+/* Hovering the stack fans the folders out so every kit can be picked. */
+.hf-stack:hover .hf-folder[data-pos="1"]{--x:15%;--y:-10%;--r:6deg}
+.hf-stack:hover .hf-folder[data-pos="2"]{--x:-15%;--y:-14%;--r:-7deg}
+.hf-stack:hover .hf-folder[data-pos="3"]{--x:22%;--y:-20%;--r:9deg}
+.hf-stack:hover .hf-folder[data-pos="4"]{--x:-22%;--y:-24%;--r:-9deg}
+.hf-stack:hover .hf-folder:not([data-pos="0"]):hover{--s:.97;z-index:6;filter:none}
+.hf-motion{position:absolute;top:0;right:0;font:inherit;font-size:11px;font-weight:800;padding:6px 10px;border:2px solid var(--ink);border-radius:6px;background:#fff;cursor:pointer}
+
+.hf-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hf-tiles li{background:var(--hf);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink);min-width:0}
+.hf-tiles b{display:block;font-size:30px;line-height:1;font-weight:900;letter-spacing:-.03em}
+.hf-tiles span{display:block;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1.35}
+
+/* Entrance: folders deal in from below once. */
+@keyframes hf-deal{from{opacity:0;transform:translate(var(--x),calc(var(--y) + 40px)) rotate(calc(var(--r) - 6deg)) scale(var(--s))}}
+.hf-folder{animation:hf-deal .9s cubic-bezier(.22,1,.36,1) both}
+.hf-folder[data-pos="4"]{animation-delay:.05s}.hf-folder[data-pos="3"]{animation-delay:.15s}.hf-folder[data-pos="2"]{animation-delay:.25s}.hf-folder[data-pos="1"]{animation-delay:.35s}.hf-folder[data-pos="0"]{animation-delay:.45s}
+
+@media(max-width:1000px){.hf-stage{padding:44px 8% 8px}.hf-name{font-size:15px}}
+@media(max-width:700px){.hf-intents{margin:4px 0 22px;padding:14px}.hf-intents a{font-size:13px;min-height:44px}.hf-stage{padding:40px 10% 4px}.hf-tab{font-size:10px;padding:6px 11px 7px}.hf-body{padding:9px;box-shadow:5px 5px 0 var(--ink)}.hf-name{font-size:14px}.hf-price{font-size:12px;padding:4px 9px}.hf-tiles{gap:8px}.hf-tiles li{padding:10px}.hf-tiles b{font-size:24px}.hf-tiles span{font-size:9.5px}
+ .hf-stack:hover .hf-folder[data-pos="1"]{--x:5%;--y:-7%;--r:3deg}.hf-stack:hover .hf-folder[data-pos="2"]{--x:-5%;--y:-12%;--r:-4deg}.hf-stack:hover .hf-folder[data-pos="3"]{--x:7%;--y:-16%;--r:5deg}.hf-stack:hover .hf-folder[data-pos="4"]{--x:-2%;--y:-20%;--r:-2deg}}
+@media(max-width:700px){.hf-motion{position:static;display:block;margin:12px 0 0 auto}.hf-motion[hidden]{display:none}.hf-folder:not([data-pos="0"]) .hf-tab{font-size:0;gap:0;padding:6px 8px 7px}}
+@media(prefers-reduced-motion:reduce){.hf-folder,.hf-window img,.hf-intents a,.hf-intents a span{animation:none;transition:none}}
