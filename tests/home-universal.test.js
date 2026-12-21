@@ -5,7 +5,7 @@ test('homepage hero shows one kit folder per interest and links to category disc
  const home=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),rendered=hero.render();
  // optimize-html adds responsive srcset to product covers, so compare the hero up to the first image.
  assert(home.includes(rendered.slice(0,rendered.indexOf('<img'))));
- assert.match(rendered,/A head start/);assert.match(rendered,/href="#catalog">Explore all kits/);assert.match(rendered,/href="\/learn\/"/);
+ assert.match(rendered,/Skip the blank page/);assert.match(rendered,/href="#start">Find my kit/);assert.match(rendered,/href="#catalog">Browse all \d+ kits/);assert.match(rendered,/FROM US\$\d/);
  for(const category of ['websites','video','social-media','finance','planning'])assert(rendered.includes('href="#'+category+'"'),'intent chip for '+category);
  const folders=[...rendered.matchAll(/class="hf-folder" href="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(folders.length,5,'one folder per interest');
